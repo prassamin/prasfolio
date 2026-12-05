@@ -1,11 +1,9 @@
 import "server-only";
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import { AUTH_PRIVATE_KEY } from "@/config/env";
 
 function getServerWrapKey(): Buffer {
-  const secret =
-    process.env.NEXT_AUTH_PRIVATE_KEY ||
-    process.env.NEXT_PRIVATE_CLOUDINARY_API_SECRET ||
-    process.env.NEXT_GITHUB_AUTH_CLIENT_SECRET;
+  const secret = AUTH_PRIVATE_KEY
 
   if (!secret) {
     throw new Error("Missing server secret for drop vault wrapping.");
