@@ -324,7 +324,7 @@ const BlogPage = async ({ params }: { params: Props }) => {
             <div className="mt-12 flex flex-col items-start gap-4">
               <Link
                 className="inline-block underline text-neutral-300 transition-colors decoration-[color-mix(in_srgb,currentColor_30%,#171717)] hover:decoration-current focus:decoration-current active:decoration-[color-mix(in_srgb,currentColor_65%,#171717)] text-sm"
-                href="/blog"
+                href="/blogs"
               >
                 ← Back to blog
               </Link>

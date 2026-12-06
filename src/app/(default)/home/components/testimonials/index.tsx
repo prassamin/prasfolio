@@ -105,7 +105,7 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({
 
   useEffect(() => {
     const handleVisibilityChange = () => {
-      setIsPaused(document.visibilityState === "visible");
+      setIsPaused(document.visibilityState !== "visible");
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);

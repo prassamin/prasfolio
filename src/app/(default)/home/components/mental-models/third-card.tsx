@@ -13,7 +13,7 @@ export const ThirdCard = () => {
       <Link
         ref={cardRef}
         className="group aspect-square py-10 px-8 rounded-xl bg-neutral-950 border border-neutral-900 text-left flex flex-col justify-end overflow-hidden transition duration-500 hover:brightness-150 w-80 lg:rotate-[4deg]"
-        href="/blog"
+        href="/blogs"
         style={
           {
             background:

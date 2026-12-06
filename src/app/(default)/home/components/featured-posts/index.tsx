@@ -114,7 +114,7 @@ export const FeaturedPosts: React.FC<Props> = ({ blogs = [] }) => {
         <ul className="mt-8 sm:mt-12 divide-y divide-dashed divide-neutral-900 w-full">
           {blogs.map((blog) => (
             <motion.li
-              key={blog.title}
+              key={blog.slug ?? blog.title}
               variants={postItemVariants}
               className="w-full py-6 sm:py-7 group"
             >

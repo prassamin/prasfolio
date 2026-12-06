@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "@heroui/react";
+import { NODE_ENV } from "@/config/env";
 
 export interface RealtimeSyncOptions {
   /**
@@ -132,7 +133,7 @@ export function useRealtimeSync(options: RealtimeSyncOptions = {}): RealtimeSync
           timestamp: data.latestTimestamp || new Date().toISOString(),
         };
 
-        if (process.env.NODE_ENV === "development") {
+        if (NODE_ENV === "development") {
           console.log(`[RealtimeSync] Detected update (${type}):`, info);
         }
 

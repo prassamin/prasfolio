@@ -28,7 +28,7 @@ export default async function Home() {
   const projects = await getProjects({
     page: 1,
     limit: 2,
-    sortBy: "created_at",
+    sortBy: "views",
   });
 
   const blogs = await getBlogs({
@@ -86,7 +86,7 @@ export default async function Home() {
         }}
       />
       <HomeView
-        projects={projects.projects.sort((a, b) => b.views - a.views)}
+        projects={projects.projects}
         blogs={blogs.blogs.sort((a, b) => b.views - a.views).slice(0, 2)}
         retros={retros}
         mentalModels={mentalModels}

@@ -35,7 +35,7 @@ export async function GET() {
 
   const owner = toPublicOwner(ownerResult.owner);
   const name = owner?.name || "PRAS Samin";
-  const bio = owner?.bio || META_DESCRIPTION;
+  const bio = META_DESCRIPTION;
 
   const toolCounts = new Map<string, number>();
   for (const project of projectsResult.projects) {

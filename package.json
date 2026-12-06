@@ -16,13 +16,10 @@
     "prebuild": "prisma generate && node scripts/generate-content-meta.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "cli": "./content-manager",
+    "lint": "eslint src && tsc --noEmit",
+    "test": "bun test",
     "postinstall": "fumadocs-mdx",
     "prepare": "husky"
-  },
-  "prisma": {
-    "seed": "bun prisma/seed.ts"
   },
   "dependencies": {
     "@bprogress/next": "^3.2.12",

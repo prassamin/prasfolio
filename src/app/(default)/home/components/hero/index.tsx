@@ -104,7 +104,7 @@ const HeroSection: React.FC = () => {
                 />
                 {/* Tactile Torn Paper Cutout */}
                 <span className="torn-paper bg-linear-to-br from-[#faf8f5] via-[#f4f1ea] to-[#e8e4d8] text-neutral-950 font-extrabold px-3 py-1 sm:px-5 sm:py-1.5 inline-block shadow-[0_12px_28px_rgba(0,0,0,0.85),0_2px_4px_rgba(0,0,0,0.4)] relative z-10 selection:bg-neutral-900 selection:text-white">
-                  {owner?.name}
+                  {owner?.name || owner?.username || "PRAS Samin"}
                 </span>
               </span>
             </motion.h1>

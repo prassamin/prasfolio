@@ -1,15 +1,60 @@
+import { CREATOR_LINK } from "@/config";
+import { db } from "@/lib/db";
+import { getProjects } from "@/lib/get-projects";
 import { getSiteLinks } from "@/lib/get-site-links";
+import { getOwnerCached, toPublicOwner } from "@/lib/github";
 import { metatag } from "@/lib/metatag";
+import { getOrigin } from "@/lib/url";
+import { ResumeMdx } from "./components/resume-mdx";
+
+export const dynamic = "force-dynamic";
 
 export const generateMetadata = () => {
   return metatag({
     title: "Resume",
+    description:
+      "Resume of PRAS Samin — Full-Stack Software Engineer, open-source developer, experience, technical projects, and education.",
     robots: "index, follow",
   });
 };
 
+function formatDateRange(start: Date, end: Date | null): string {
+  const fmt = (d: Date) =>
+    d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  return `${fmt(start)} – ${end ? fmt(end) : "Present"}`;
+}
+
+const sectionHeadingStyle: React.CSSProperties = {
+  fontSize: "16px",
+  textTransform: "uppercase",
+  borderBottom: "1px solid #000",
+  margin: "20px 0 10px 0",
+  paddingBottom: "2px",
+  fontWeight: "bold",
+};
+
 export default async function ResumePage() {
-  const siteLinks = await getSiteLinks("GLOBAL");
+  const [
+    siteLinks,
+    ownerResult,
+    origin,
+    experiences,
+    educations,
+    projectsResult,
+  ] = await Promise.all([
+    getSiteLinks("GLOBAL"),
+    getOwnerCached(),
+    getOrigin(),
+    db.experience.findMany({ orderBy: [{ start: "desc" }] }).catch(() => []),
+    db.education.findMany({ orderBy: [{ start: "desc" }] }).catch(() => []),
+    getProjects({ limit: 4, sortBy: "views", order: "desc" }),
+  ]);
+
+  const owner = toPublicOwner(ownerResult.owner);
+  const fullName = owner?.name || "PRAS Samin";
+  const websiteUrl = origin || CREATOR_LINK;
+  const websiteLabel = websiteUrl.replace(/^https?:\/\//, "");
+
   const github = siteLinks.find((info) =>
     info.targetUrl.startsWith("https://github.com/"),
   );
@@ -17,20 +62,9 @@ export default async function ResumePage() {
     info.targetUrl.startsWith("https://linkedin.com/"),
   );
   const mailto = siteLinks.find((info) => info.targetUrl.startsWith("mailto:"));
+
   return (
-    <div
-      style={{
-        fontFamily: '"Times New Roman", Times, serif',
-        backgroundColor: "#ffffff",
-        color: "#000000",
-        minHeight: "100vh",
-        width: "100%",
-        position: "absolute",
-        top: 0,
-        left: 0,
-        zIndex: 9999,
-      }}
-    >
+    <main className="w-full min-h-screen bg-white text-black">
       <div
         style={{
           maxWidth: "850px",
@@ -48,55 +82,51 @@ export default async function ResumePage() {
               textTransform: "uppercase",
             }}
           >
-            PRAS Samin
+            {fullName}
           </h1>
           <div style={{ fontSize: "14px" }}>
-            {mailto && <>
-              <a
-                href={mailto.url}
-                style={{ color: "#000", textDecoration: "none" }}
-              >
-                {mailto.targetUrl.replace("mailto:", "")}
-              </a>{" "}
-              |
-            </>}
+            {mailto && (
+              <>
+                <a
+                  href={mailto.targetUrl}
+                  style={{ color: "#000", textDecoration: "none" }}
+                >
+                  {mailto.targetUrl.replace(/^mailto:/, "")}
+                </a>{" "}
+                |{" "}
+              </>
+            )}
             <a
-              href="https://pras.me"
-              style={{
-                color: "#000",
-                textDecoration: "none",
-                marginLeft: "5px",
-              }}
+              href={websiteUrl}
+              style={{ color: "#000", textDecoration: "none" }}
             >
-              pras.me
-            </a>{" "}
+              {websiteLabel}
+            </a>
             {github && (
               <>
-                |
+                {" "}
+                |{" "}
                 <a
-                  href={github.url}
-                  style={{
-                    color: "#000",
-                    textDecoration: "none",
-                    marginLeft: "5px",
-                  }}
+                  href={github.targetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "#000", textDecoration: "none" }}
                 >
-                  {github.targetUrl}
-                </a>{" "}
+                  {github.targetUrl.replace(/^https?:\/\//, "")}
+                </a>
               </>
             )}
             {linkedin && (
               <>
-                |
+                {" "}
+                |{" "}
                 <a
-                  href={linkedin.url}
-                  style={{
-                    color: "#000",
-                    textDecoration: "none",
-                    marginLeft: "5px",
-                  }}
+                  href={linkedin.targetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "#000", textDecoration: "none" }}
                 >
-                  {linkedin.targetUrl}
+                  {linkedin.targetUrl.replace(/^https?:\/\//, "")}
                 </a>
               </>
             )}
@@ -104,18 +134,7 @@ export default async function ResumePage() {
         </header>
 
         <section style={{ marginBottom: "20px" }}>
-          <h2
-            style={{
-              fontSize: "16px",
-              textTransform: "uppercase",
-              borderBottom: "1px solid #000",
-              margin: "20px 0 10px 0",
-              paddingBottom: "2px",
-              fontWeight: "bold",
-            }}
-          >
-            Technical Skills
-          </h2>
+          <h2 style={sectionHeadingStyle}>Technical Skills</h2>
           <div style={{ fontSize: "14px" }}>
             <div style={{ marginBottom: "4px" }}>
               <span style={{ fontWeight: "bold" }}>Languages:</span> Go
@@ -126,376 +145,158 @@ export default async function ResumePage() {
               Next.js 16 (App Router), Tailwind CSS v4, Framer Motion, GSAP
             </div>
             <div style={{ marginBottom: "4px" }}>
-              <span style={{ fontWeight: "bold" }}>Backend & Cloud:</span>{" "}
+              <span style={{ fontWeight: "bold" }}>Backend &amp; Cloud:</span>{" "}
               Node.js, Prisma, PostgreSQL, MinIO (S3), Supabase, Redis, Vercel
             </div>
             <div style={{ marginBottom: "4px" }}>
-              <span style={{ fontWeight: "bold" }}>Tools & Systems:</span> Git,
-              Docker, Bun, Linux/KDE Plasmoids, WebCrypto API
+              <span style={{ fontWeight: "bold" }}>Tools &amp; Systems:</span>{" "}
+              Git, Docker, Bun, Linux/KDE Plasmoids, WebCrypto API
             </div>
           </div>
         </section>
 
-        <section style={{ marginBottom: "20px" }}>
-          <h2
-            style={{
-              fontSize: "16px",
-              textTransform: "uppercase",
-              borderBottom: "1px solid #000",
-              margin: "20px 0 10px 0",
-              paddingBottom: "2px",
-              fontWeight: "bold",
-            }}
-          >
-            Experience
-          </h2>
-
-          <div style={{ marginBottom: "15px" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "baseline",
-              }}
-            >
-              <span style={{ fontWeight: "bold", fontSize: "15px" }}>
-                Freelance Full Stack Engineer{" "}
-                <span
+        {experiences.length > 0 && (
+          <section style={{ marginBottom: "20px" }}>
+            <h2 style={sectionHeadingStyle}>Experience</h2>
+            {experiences.map((exp) => (
+              <div key={exp.id} style={{ marginBottom: "15px" }}>
+                <div
                   style={{
-                    fontStyle: "italic",
-                    fontSize: "14px",
-                    fontWeight: "normal",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "baseline",
                   }}
                 >
-                  | OctoMinds Studio
-                </span>
-              </span>
-              <span style={{ fontSize: "14px" }}>Dec 2025 – Jan 2026</span>
-            </div>
-            <ul style={{ margin: "5px 0 0 0", paddingLeft: "20px" }}>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Engineered{" "}
-                <span style={{ fontWeight: "bold" }}>Teppantora</span>, a
-                comprehensive restaurant management web platform utilizing
-                Next.js 16 (App Router) and the React 19 Compiler. (
-                <a
-                  href="https://teppantorabd.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: "#000", textDecoration: "underline" }}
-                >
-                  Live Link
-                </a>
-                )
-              </li>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Developed scalable and complex database architectures using
-                Prisma ORM with PostgreSQL, handling robust transactional
-                capabilities.
-              </li>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Integrated MinIO (S3-compatible) storage for performant media
-                hosting and Better-Auth for resilient, secure session
-                management.
-              </li>
-            </ul>
-          </div>
+                  <span style={{ fontWeight: "bold", fontSize: "15px" }}>
+                    {exp.role}{" "}
+                    <span
+                      style={{
+                        fontStyle: "italic",
+                        fontSize: "14px",
+                        fontWeight: "normal",
+                      }}
+                    >
+                      | {exp.company}
+                      {exp.location ? ` (${exp.location})` : ""}
+                    </span>
+                  </span>
+                  <span style={{ fontSize: "14px" }}>
+                    {formatDateRange(exp.start, exp.end)}
+                  </span>
+                </div>
+                {exp.description?.trim() && (
+                  <ResumeMdx source={exp.description} />
+                )}
+              </div>
+            ))}
+          </section>
+        )}
 
-          <div style={{ marginBottom: "15px" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "baseline",
-              }}
-            >
-              <span style={{ fontWeight: "bold", fontSize: "15px" }}>
-                Software Engineer Intern{" "}
-                <span
+        {projectsResult.projects.length > 0 && (
+          <section style={{ marginBottom: "20px" }}>
+            <h2 style={sectionHeadingStyle}>Technical Projects</h2>
+            {projectsResult.projects.map((project) => (
+              <div key={project.slug} style={{ marginBottom: "15px" }}>
+                <div
                   style={{
-                    fontStyle: "italic",
-                    fontSize: "14px",
-                    fontWeight: "normal",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "baseline",
+                    gap: "12px",
                   }}
                 >
-                  | Divine IT Limited
-                </span>
-              </span>
-              <span style={{ fontSize: "14px" }}>June 2024 – Dec 2024</span>
-            </div>
-            <ul style={{ margin: "5px 0 0 0", paddingLeft: "20px" }}>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Collaborated with specialized engineering teams to design,
-                implement, and test robust backend APIs and scalable frontend
-                architectures.
-              </li>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Optimized relational database queries and streamlined data
-                pipelines, directly contributing to significantly improved
-                system load times.
-              </li>
-            </ul>
-          </div>
-        </section>
+                  <span style={{ fontWeight: "bold", fontSize: "15px" }}>
+                    {project.title}{" "}
+                    {Array.isArray(project.tools) && project.tools.length > 0 && (
+                      <span
+                        style={{
+                          fontStyle: "italic",
+                          fontSize: "14px",
+                          fontWeight: "normal",
+                        }}
+                      >
+                        | {project.tools.join(", ")}
+                      </span>
+                    )}
+                    {(project.github || project.live) && (
+                      <span
+                        style={{
+                          fontSize: "13px",
+                          fontWeight: "normal",
+                        }}
+                      >
+                        {" "}
+                        |{" "}
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ color: "#000", textDecoration: "underline" }}
+                          >
+                            GitHub
+                          </a>
+                        )}
+                        {project.github && project.live && " / "}
+                        {project.live && (
+                          <a
+                            href={project.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ color: "#000", textDecoration: "underline" }}
+                          >
+                            Live
+                          </a>
+                        )}
+                      </span>
+                    )}
+                  </span>
+                </div>
+                {project.description && (
+                  <ul style={{ margin: "5px 0 0 0", paddingLeft: "20px" }}>
+                    <li style={{ fontSize: "14px", marginBottom: "4px" }}>
+                      {project.description}
+                    </li>
+                  </ul>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
 
-        <section style={{ marginBottom: "20px" }}>
-          <h2
-            style={{
-              fontSize: "16px",
-              textTransform: "uppercase",
-              borderBottom: "1px solid #000",
-              margin: "20px 0 10px 0",
-              paddingBottom: "2px",
-              fontWeight: "bold",
-            }}
-          >
-            Technical Projects
-          </h2>
-
-          <div style={{ marginBottom: "15px" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "baseline",
-              }}
-            >
-              <span style={{ fontWeight: "bold", fontSize: "15px" }}>
-                EnvDrop - Secret Sharing Platform{" "}
-                <span
+        {educations.length > 0 && (
+          <section style={{ marginBottom: "20px" }}>
+            <h2 style={sectionHeadingStyle}>Education</h2>
+            {educations.map((edu) => (
+              <div key={edu.id} style={{ marginBottom: "15px" }}>
+                <div
                   style={{
-                    fontStyle: "italic",
-                    fontSize: "14px",
-                    fontWeight: "normal",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "baseline",
                   }}
                 >
-                  | Next.js, Redis, RedEnv Crypto |{" "}
-                  <a
-                    href="https://github.com/redenv-labs/envdrop"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: "#000", textDecoration: "underline" }}
-                  >
-                    GitHub
-                  </a>{" "}
-                  •{" "}
-                  <a
-                    href="https://envdrop.dev"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: "#000", textDecoration: "underline" }}
-                  >
-                    Live
-                  </a>
-                </span>
-              </span>
-              <span style={{ fontSize: "14px" }}>March 2026 – Present</span>
-            </div>
-            <ul style={{ margin: "5px 0 0 0", paddingLeft: "20px" }}>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Architected a secure, zero-knowledge secret sharing web
-                application built specifically to facilitate the safe transfer
-                of sensitive environment variables.
-              </li>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Leveraged Upstash Redis for high-speed temporary storage and
-                strict rate-limiting to prevent abuse and brute-force attacks.
-              </li>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Implemented client-side cryptography utilizing the{" "}
-                <code>@redenv/e2ee</code> package, ensuring secrets are
-                encrypted before ever touching the backend.
-              </li>
-            </ul>
-          </div>
-
-          <div style={{ marginBottom: "15px" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "baseline",
-              }}
-            >
-              <span style={{ fontWeight: "bold", fontSize: "15px" }}>
-                RedEnv - Secret Management Software{" "}
-                <span
-                  style={{
-                    fontStyle: "italic",
-                    fontSize: "14px",
-                    fontWeight: "normal",
-                  }}
-                >
-                  | JS/Python SDKs, Upstash |{" "}
-                  <a
-                    href="https://github.com/redenv-labs/redenv"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: "#000", textDecoration: "underline" }}
-                  >
-                    GitHub
-                  </a>{" "}
-                  •{" "}
-                  <a
-                    href="https://redenv.dev"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: "#000", textDecoration: "underline" }}
-                  >
-                    Live
-                  </a>
-                </span>
-              </span>
-              <span style={{ fontSize: "14px" }}>Nov 2025 – Present</span>
-            </div>
-            <ul style={{ margin: "5px 0 0 0", paddingLeft: "20px" }}>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Developed a full-scale Secret Management system utilizing
-                Upstash Redis as a high-performance backend store for
-                environment variables.
-              </li>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Engineered robust, native Python and JavaScript SDKs, empowering
-                applications in diverse ecosystems to seamlessly configure and
-                manage their environment variables dynamically.
-              </li>
-            </ul>
-          </div>
-
-          <div style={{ marginBottom: "15px" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "baseline",
-              }}
-            >
-              <span style={{ fontWeight: "bold", fontSize: "15px" }}>
-                Prasmoid CLI{" "}
-                <span
-                  style={{
-                    fontStyle: "italic",
-                    fontSize: "14px",
-                    fontWeight: "normal",
-                  }}
-                >
-                  | Go, Embedded JS, KDE |{" "}
-                  <a
-                    href="https://github.com/prassamin/prasmoid"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: "#000", textDecoration: "underline" }}
-                  >
-                    GitHub
-                  </a>
-                </span>
-              </span>
-              <span style={{ fontSize: "14px" }}>July 2025 – Oct 2025</span>
-            </div>
-            <ul style={{ margin: "5px 0 0 0", paddingLeft: "20px" }}>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Engineered an open-source command-line toolkit in Go for
-                generating, testing, and formatting Linux KDE desktop plasmoids.
-              </li>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Architected a custom, zero-dependency embedded JavaScript
-                runtime within the Go binary, allowing developers to extend the
-                CLI using synchronous Node.js-style scripts out of the box.
-              </li>
-            </ul>
-          </div>
-
-          <div style={{ marginBottom: "15px" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "baseline",
-              }}
-            >
-              <span style={{ fontWeight: "bold", fontSize: "15px" }}>
-                Fetchy Neon - Video Downloader Platform{" "}
-                <span
-                  style={{
-                    fontStyle: "italic",
-                    fontSize: "14px",
-                    fontWeight: "normal",
-                  }}
-                >
-                  | Next.js, Bun, Redis |{" "}
-                  <a
-                    href="https://github.com/prassamin/fetchy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: "#000", textDecoration: "underline" }}
-                  >
-                    GitHub
-                  </a>{" "}
-                  •{" "}
-                  <a
-                    href="https://gofetchy.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: "#000", textDecoration: "underline" }}
-                  >
-                    Live
-                  </a>
-                </span>
-              </span>
-              <span style={{ fontSize: "14px" }}>Feb 2024 – Present</span>
-            </div>
-            <ul style={{ margin: "5px 0 0 0", paddingLeft: "20px" }}>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Architected a high-performance video downloading platform
-                specifically designed to scrape and process social media content
-                reliably across Instagram, TikTok, and Facebook.
-              </li>
-              <li style={{ fontSize: "14px", marginBottom: "4px" }}>
-                Optimized memory allocation and execution speed seamlessly by
-                adopting the Bun runtime alongside dynamic edge caching via
-                Redis for concurrent scraping instances.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section style={{ marginBottom: "20px" }}>
-          <h2
-            style={{
-              fontSize: "16px",
-              textTransform: "uppercase",
-              borderBottom: "1px solid #000",
-              margin: "20px 0 10px 0",
-              paddingBottom: "2px",
-              fontWeight: "bold",
-            }}
-          >
-            Education
-          </h2>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "baseline",
-              marginBottom: "15px",
-            }}
-          >
-            <span style={{ fontWeight: "bold", fontSize: "15px" }}>
-              Noakhali Ideal Polytechnic Institute{" "}
-              <span
-                style={{
-                  fontStyle: "italic",
-                  fontSize: "14px",
-                  fontWeight: "normal",
-                }}
-              >
-                | Diploma in Engineering, Computer Science
-              </span>
-            </span>
-            <span style={{ fontSize: "14px" }}>2020 – 2025</span>
-          </div>
-        </section>
+                  <span style={{ fontWeight: "bold", fontSize: "15px" }}>
+                    {edu.school}{" "}
+                    <span
+                      style={{
+                        fontStyle: "italic",
+                        fontSize: "14px",
+                        fontWeight: "normal",
+                      }}
+                    >
+                      | {edu.degree}, {edu.field}
+                    </span>
+                  </span>
+                  <span style={{ fontSize: "14px" }}>
+                    {formatDateRange(edu.start, edu.end)}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
       </div>
-    </div>
+    </main>
   );
 }

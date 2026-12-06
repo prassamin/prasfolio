@@ -66,7 +66,7 @@ const NavigationBar: FC<React.ComponentPropsWithoutRef<"header">> = ({
 
   const primaryLinks = [
     { href: "/", label: "Home" },
-    { href: "/blog", label: "Blog" },
+    { href: "/blogs", label: "Blog" },
     { href: "/projects", label: "Projects" },
     { href: "/about", label: "About" },
   ];
@@ -79,7 +79,7 @@ const NavigationBar: FC<React.ComponentPropsWithoutRef<"header">> = ({
       icon: RiHome9Line,
     },
     {
-      href: "/blog",
+      href: "/blogs",
       label: "Blog",
       description: "Mental models & tutorials",
       icon: LuBookText,
@@ -154,6 +154,7 @@ const NavigationBar: FC<React.ComponentPropsWithoutRef<"header">> = ({
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="py-2 pl-4 pr-3 group font-rethink text-neutral-300 hover:text-neutral-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               aria-label="Toggle navigation menu"
+              aria-expanded={isMobileMenuOpen}
             >
               Menu
               <LuChevronDown
@@ -207,27 +208,28 @@ const NavigationBar: FC<React.ComponentPropsWithoutRef<"header">> = ({
         <>
           <nav className="hidden min-[570px]:flex pointer-events-auto mt-8 px-3 rounded-lg bg-neutral-800/60  w-fit mx-auto text-sm md:text-base">
             <ul className="flex items-center gap-4">
-              {primaryLinks.map((link, index) => {
+              {primaryLinks.map((link) => {
                 const isActive = (href: string) => {
                   if (href === "/") return pathname === "/";
                   return pathname.startsWith(href);
                 };
                 return (
-                  <Link
-                    key={index}
-                    className={`py-3 px-2 font-rethink transition-colors ${isActive(link.href)
-                      ? "text-accent-300 hover:text-accent-300"
-                      : "text-neutral-200 hover:text-neutral-50"
-                      }`}
-                    href={link.href}
-                  >
-                    {link.label}
-                  </Link>
+                  <li key={link.href}>
+                    <Link
+                      className={`py-3 px-2 font-rethink transition-colors block ${isActive(link.href)
+                        ? "text-accent-300 hover:text-accent-300"
+                        : "text-neutral-200 hover:text-neutral-50"
+                        }`}
+                      href={link.href}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
                 );
               })}
 
               {/* Divider */}
-              <div className="w-px bg-neutral-500 h-4.5" />
+              <li aria-hidden="true" className="w-px bg-neutral-500 h-4.5" />
 
               {/* More Menu Dropdown Trigger */}
               <li>

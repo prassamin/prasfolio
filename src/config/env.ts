@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 const envSchema = z.object({
+  DATABASE_URL: z.string().min(1),
   NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().min(1),
   NEXT_PRIVATE_CLOUDINARY_API_KEY: z.string().min(1),
   NEXT_PRIVATE_CLOUDINARY_API_SECRET: z.string().min(1),
@@ -24,6 +25,9 @@ if (!parsed.success && typeof window === "undefined") {
     `❌ Invalid env: ${JSON.parse(parsed.error.message)[0].message}`,
   );
 }
+
+// Database
+export const DATABASE_URL = process.env.DATABASE_URL!;
 
 // CLOUDINARY
 export const CLOUDINARY_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME!;
