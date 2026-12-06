@@ -73,7 +73,11 @@ On first boot, `src/instrumentation.ts` seeds your GitHub link into `social_link
 
 ## Customizing
 
+Most of the portfolio adapts automatically to your GitHub profile via `NEXT_GITHUB_API_KEY` (name, avatar, bio, and admin auth), so you only need minimal setup to make it fully yours:
+
 - Site name, metadata, and canonical URL: `src/config/index.ts`
+- Branding assets (logo, signature, favicons, manifest): `public/logo.svg`, `public/pras.svg`, `public/assets/signature.svg`, and `public/favicons/site.webmanifest`
+- Fallback name strings (if GitHub API is unreachable): search for `PRAS Samin` across `src/`
 - Blogs & projects: `content/blogs/*.mdx` and `content/projects/*.mdx` (or via `/admin`)
 - Experience, education, testimonials, and social links: `/admin`
 
