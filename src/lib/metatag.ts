@@ -27,8 +27,7 @@ export const metatag = async ({
 }) => {
   const url = new URL(await getCurrentUrl());
   const canonicalUrl = `${url.origin}${url.pathname}`;
-  const thumbnail =
-    image || `${url.origin}/favicons/favicon-512x512-maskable.png`;
+  const thumbnail = image || `${url.origin}/thumbnail.png`;
 
   const mergedKeywords: string[] = Array.from(
     new Set(META_KEYWORDS.concat(keywords)),
