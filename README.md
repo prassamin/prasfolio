@@ -1,92 +1,33 @@
-# PRASfolio
+# 💫 About Me:
 
-My personal portfolio and CMS built with Next.js 16, Prisma, PostgreSQL, and Fumadocs MDX.
+Hey there! I'm **PRAS Samin**, a dedicated developer who loves bringing ideas to life through code. My focus is on creating digital tools that are intuitive for users and efficient for developers. I enjoy tackling diverse challenges, from crafting web applications to building strong backend systems and automating complex processes. I'm also deeply committed to the open source community, contributing to platforms like npm, PyPI, and the Linux ecosystem, always aiming to share knowledge and make a positive impact.<br><br>👯 I’m looking to collaborate
 
-## What's in it
+<br/>
 
-- **Portfolio:** Home, About, Projects, Blogs, and a printable `/resume` pulled from the database and MDX files.
-- **Admin (`/admin`):** MDX editor with drafts & preview, experience/education/testimonials CRUD, Cloudinary storage browser, URL shortener (`/go/[code]`), social links with drag-and-drop ordering, and scoped MCP tokens (`/mcp`).
-- **Encrypted Dropbox (`/dropbox`):** Client-side E2EE file, link, and note drops and burn-after-read share links (`/share/[id]`).
-- **SEO & LLM endpoints:** `/sitemap.xml`, `/robots.txt`, JSON-LD schemas, `/llms.txt`, and raw Markdown at `/blogs/<slug>.md` and `/projects/<slug>.md`.
+## 🌐 Socials:
 
-## Stack
+[![Discord](https://img.shields.io/badge/Discord-%237289DA.svg?logo=discord&logoColor=white)](https://discord.gg/5kZHVu4Nrn) [![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?logo=Facebook&logoColor=white)](https://facebook.com/prassamin7) [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/imprassamin) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/prassamin) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/prassamin78)
 
-- Next.js 16 (App Router, Turbopack), React 19, TypeScript
-- Tailwind CSS v4, HeroUI v3
-- PostgreSQL + Prisma 7
-- Fumadocs MDX, Cloudinary, Bun
+# 💻 Tech Stack:
 
-## Setup
+![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=flat&logo=dart&logoColor=white) ![Go](https://img.shields.io/badge/go-%2300ADD8.svg?style=flat&logo=go&logoColor=white) ![GraphQL](https://img.shields.io/badge/-GraphQL-E10098?style=flat&logo=graphql&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=flat&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=flat&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat&logo=javascript&logoColor=%23F7DF1E) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=flat&logo=markdown&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=flat&logo=python&logoColor=ffdd54) ![Bash Script](https://img.shields.io/badge/bash_script-%23121011.svg?style=flat&logo=gnu-bash&logoColor=white) ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat&logo=Cloudflare&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=flat&logo=firebase) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=flat&logo=vercel&logoColor=white) ![Bun](https://img.shields.io/badge/Bun-%23000000.svg?style=flat&logo=bun&logoColor=white) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=flat&logo=django&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=flat&logo=express&logoColor=%2361DAFB) ![Expo](https://img.shields.io/badge/expo-1C1E24?style=flat&logo=expo&logoColor=#D04A37) ![EJS](https://img.shields.io/badge/ejs-%23B4CA65.svg?style=flat&logo=ejs&logoColor=black) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=flat&logo=flask&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=flat&logo=Flutter&logoColor=white) ![Jinja](https://img.shields.io/badge/jinja-white.svg?style=flat&logo=jinja&logoColor=black) ![Next JS](https://img.shields.io/badge/Next-black?style=flat&logo=next.js&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=flat&logo=node.js&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=flat&logo=react&logoColor=%2361DAFB) ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=flat&logo=react&logoColor=%2361DAFB) ![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=flat&logo=SASS&logoColor=white) ![Socket.io](https://img.shields.io/badge/Socket.io-black?style=flat&logo=socket.io&badgeColor=010101) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=flat&logo=tailwind-css&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=flat&logo=vite&logoColor=white) ![Apache](https://img.shields.io/badge/apache-%23D42029.svg?style=flat&logo=apache&logoColor=white) ![Gunicorn](https://img.shields.io/badge/gunicorn-%298729.svg?style=flat&logo=gunicorn&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=flat&logo=firebase&logoColor=ffcd34) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=flat&logo=mysql&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=flat&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=flat&logo=redis&logoColor=white) ![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=flat&logo=Prisma&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=flat&logo=githubactions&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=flat&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=flat&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=flat&logo=docker&logoColor=white)
 
-### Requirements
+# 📊 GitHub Stats:
 
-- [Bun](https://bun.sh/)
-- PostgreSQL
-- [Cloudinary](https://cloudinary.com/) account
-- GitHub OAuth app + a Personal Access Token
+![](https://github-readme-stats.shion.dev/api?username=prassamin&theme=github_dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
+![](https://streak-stats.demolab.com/?user=prassamin&theme=github_dark&hide_border=false)<br/>
+![](https://github-readme-stats.shion.dev/api/top-langs/?username=prassamin&theme=github_dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
 
-### 1. Install
+---
 
-```bash
-git clone https://github.com/PRASSamin/prasfolio.git
-cd prasfolio
-bun install
-cp .env.example .env
-```
+<img height="150" src="https://i.giphy.com/JLYQnbND9gkYU.webp" align="right" style="margin-bottom: 30;"/>
 
-### 2. Environment variables
+<br/>
+<br/>
 
-| Variable | Required | Notes |
-| --- | --- | --- |
-| `DATABASE_URL` | Yes | Postgres connection URL |
-| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Yes | Cloudinary cloud name |
-| `NEXT_PRIVATE_CLOUDINARY_API_KEY` | Yes | Cloudinary API key |
-| `NEXT_PRIVATE_CLOUDINARY_API_SECRET` | Yes | Cloudinary API secret |
-| `NEXT_PUBLIC_CLOUDINARY_PRESET` | Yes | Cloudinary upload preset |
-| `NEXT_GITHUB_API_KEY` | Yes | GitHub PAT for the site owner account |
-| `NEXT_GITHUB_AUTH_CLIENT_ID` | Yes | GitHub OAuth client ID |
-| `NEXT_GITHUB_AUTH_CLIENT_SECRET` | Yes | GitHub OAuth client secret |
-| `NEXT_AUTH_PRIVATE_KEY` | Yes | RS256 private key (PEM) for admin JWTs |
-| `NEXT_AUTH_PUBLIC_KEY` | Yes | Matching RS256 public key (PEM) |
-| `POLAR_ACCESS_TOKEN` | No | Enables `/donate` |
-| `POLAR_WEBHOOK_SECRET` | No | Polar webhook secret |
-| `NEXT_PUBLIC_POLAR_DONATION_PRODUCT_ID` | No | One-time donation product ID |
-| `NEXT_PUBLIC_POLAR_DONATION_SUBSCRIPTION_PRODUCT_ID` | No | Monthly donation product ID |
+<!-- view counting from 27/7/2025 -->
 
-Generate the RSA key pair for admin auth:
+![](https://komarev.com/ghpvc/?username=prassamin&abbreviated=true&style=flat)<br/>
+[![wakatime](https://wakatime.com/badge/user/be1df601-e50a-4f48-95c9-f61eb1b84d70.svg)](https://wakatime.com/@be1df601-e50a-4f48-95c9-f61eb1b84d70)
 
-```bash
-openssl genrsa -out private.pem 2048
-openssl rsa -in private.pem -pubout -out public.pem
-```
-
-Set your GitHub OAuth callback URL to `http://localhost:3000/sign-in` (and `https://yourdomain.com/sign-in` in prod). Only the GitHub account that owns `NEXT_GITHUB_API_KEY` can sign in to `/admin`.
-
-### 3. Migrate & run
-
-```bash
-bun x prisma migrate deploy
-bun dev
-```
-
-On first boot, `src/instrumentation.ts` seeds your GitHub link into `social_links` if the table is empty.
-
-## Customizing
-
-- Site name, metadata, and canonical URL: `src/config/index.ts`
-- Blogs & projects: `content/blogs/*.mdx` and `content/projects/*.mdx` (or via `/admin`)
-- Experience, education, testimonials, and social links: `/admin`
-
-## Scripts
-
-```bash
-bun dev        # prisma generate + content meta + next dev
-bun run build  # prisma generate + content meta + next build
-bun start      # production server
-bun run lint   # eslint + tsc --noEmit
-bun test       # bun test
-```
-
-## License
-
-[MIT](LICENSE)
+<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
