@@ -1,8 +1,3 @@
----
-updatedAt: "2026-12-06T06:20:11.152Z"
-createdAt: "2026-12-06T06:20:11.152Z"
----
-
 # PRASfolio
 
 My personal portfolio and CMS built with Next.js 16, Prisma, PostgreSQL, and Fumadocs MDX.

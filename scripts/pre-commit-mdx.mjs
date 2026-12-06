@@ -17,7 +17,7 @@ import matter from "gray-matter";
 import { stringify } from "yaml";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const CONTENT_EXT = /\.mdx?$/;
+const CONTENT_EXT = /^content\/.*\.mdx?$/;
 
 function git(args) {
   return execFileSync("git", args, {
