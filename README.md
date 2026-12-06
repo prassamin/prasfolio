@@ -2,6 +2,8 @@
 
 My personal portfolio and CMS built with Next.js 16, Prisma, PostgreSQL, and Fumadocs MDX.
 
+![PRASfolio Preview](public/thumbnail.png)
+
 ## What's in it
 
 - **Portfolio:** Home, About, Projects, Blogs, and a printable `/resume` pulled from the database and MDX files.
