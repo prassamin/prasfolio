@@ -9,15 +9,17 @@ import jwt from "jsonwebtoken";
 import { SESSION_COOKIE_NAME } from "@/config";
 import axios from "axios";
 import { isTokenOwner } from "@/lib/github";
+import { getOrigin } from "@/lib/url";
 
 const TOKEN_URL = "https://github.com/login/oauth/access_token";
 const USER_URL = "https://api.github.com/user";
 
 export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
+  const origin = await getOrigin();
 
   const fail = (reason: string) =>
-    NextResponse.redirect(new URL(`/sign-in?error=${reason}`, req.url));
+    NextResponse.redirect(new URL(`/sign-in?error=${reason}`, origin));
 
   if (!code) {
     return fail("invalid_request");
@@ -70,7 +72,7 @@ export async function GET(req: NextRequest) {
       algorithm: "RS256",
     });
 
-    const response = NextResponse.redirect(new URL("/admin", req.url));
+    const response = NextResponse.redirect(new URL("/admin", origin));
     response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       secure: NODE_ENV === "production",
