@@ -14,7 +14,6 @@ import {
   shouldPreventLenisScroll,
 } from "@/hooks/use-lenis-smartscroll";
 import type { GithubOwnerPublic } from "@/lib/github";
-import Snowfall from 'react-snowfall'
 
 export function RootProviders({
   initialOwner,
@@ -45,7 +44,6 @@ export function RootProviders({
           search={{ enabled: false }}
           theme={{ defaultTheme: "dark", forcedTheme: "dark" }}
         >
-          <Snowfall />
           <Toast.Provider placement="top" width={360} />
           <OwnerProvider initialOwner={initialOwner ?? null}>
             <GlobalKeyBindingProvider>{children}</GlobalKeyBindingProvider>
