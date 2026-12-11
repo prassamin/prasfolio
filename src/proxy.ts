@@ -41,13 +41,13 @@ export default async function proxy(request: NextRequest) {
   const mdMatch = pathname.match(/^\/(blogs|projects)\/(.+)\.md$/);
   if (mdMatch) {
     const [, type, slug] = mdMatch;
-    return NextResponse.rewrite(new URL(`/api/llms/${type}/${slug}`, request.url), {
+    return NextResponse.rewrite(new URL(`/api/llms/${type}/${slug}`, origin), {
       request: { headers },
     });
   }
 
   if (isDonationRoute(request) && !isDonationEnabled()) {
-    return NextResponse.rewrite(new URL("/not-found", request.url), {
+    return NextResponse.rewrite(new URL("/not-found", origin), {
       request: { headers },
     });
   }
@@ -64,7 +64,7 @@ export default async function proxy(request: NextRequest) {
 
   // Admin requires a session cookie.
   if (isAdminPage && !token) {
-    return NextResponse.rewrite(new URL("/not-found", request.url), {
+    return NextResponse.rewrite(new URL("/not-found", origin), {
       request: { headers },
     });
   }
@@ -73,7 +73,7 @@ export default async function proxy(request: NextRequest) {
   // internal round-trip for anonymous visits (e.g. the public sign-in page).
   if (token) {
     try {
-      const res = await fetch(new URL("/api/auth/verify", request.url).href, {
+      const res = await fetch(new URL("/api/auth/verify", origin).href, {
         method: "POST",
         headers: { cookie: request.headers.get("cookie") ?? "" },
       });
@@ -81,11 +81,11 @@ export default async function proxy(request: NextRequest) {
 
       // Already authenticated.
       if (isAuthPage) {
-        return NextResponse.redirect(new URL("/admin", request.url));
+        return NextResponse.redirect(new URL("/admin", origin));
       }
     } catch {
       if (isAdminPage) {
-        return NextResponse.rewrite(new URL("/not-found", request.url), {
+        return NextResponse.rewrite(new URL("/not-found", origin), {
           request: { headers },
         });
       }
