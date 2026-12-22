@@ -8,10 +8,13 @@ import { Prisma } from "~/generated/prisma/client";
 import { SESSION_COOKIE_NAME } from "@/config";
 import { AUTH_PUBLIC_KEY } from "@/config/env";
 import { db } from "@/lib/db";
+import { isInternalUrl } from "@/lib/shortener/url";
+import { getOrigin } from "@/lib/url";
 import { extractGoCode } from "@/app/admin/social-links/queries";
 import type {
   AnalyticsBreakdownItem,
   ShortLinkAnalyticsData,
+  ShortLinkMode,
 } from "./types";
 
 const SLUG_REGEX = /^[a-zA-Z0-9_-]{2,48}$/;
@@ -51,6 +54,7 @@ export async function saveShortLinkAction(params: {
   code?: string;
   targetUrl: string;
   title?: string | null;
+  mode?: ShortLinkMode;
   isActive: boolean;
   expiresAt?: string | null;
   maxClicks?: number | null;
@@ -60,6 +64,20 @@ export async function saveShortLinkAction(params: {
   const targetUrl = params.targetUrl.trim();
   const title = params.title?.trim() || null;
   const rawCode = params.code?.trim() || "";
+
+  // "rewrite" proxies the destination under the /go/ URL; anything else redirects.
+  const mode: ShortLinkMode = params.mode === "rewrite" ? "rewrite" : "redirect";
+
+  // Rewrite is only supported for links to this site itself (relative path or
+  // same-origin URL). External destinations always redirect.
+  if (mode === "rewrite") {
+    const siteOrigin = await getOrigin();
+    if (!isInternalUrl(targetUrl, siteOrigin)) {
+      throw new Error(
+        "Rewrite mode only works for links to your own site (e.g. /blogs/hello or https://yourdomain.com/blogs/hello). External destinations always redirect.",
+      );
+    }
+  }
 
   if (!isValidHttpUrl(targetUrl)) {
     throw new Error("Enter a valid https:// or http:// destination URL.");
@@ -111,6 +129,7 @@ export async function saveShortLinkAction(params: {
         code,
         targetUrl,
         title,
+        mode,
         isActive: Boolean(params.isActive),
         expiresAt,
         maxClicks,
@@ -129,6 +148,7 @@ export async function saveShortLinkAction(params: {
       code,
       targetUrl,
       title,
+      mode,
       isActive: Boolean(params.isActive),
       expiresAt,
       maxClicks,

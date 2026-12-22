@@ -1,8 +1,11 @@
+export type ShortLinkMode = "redirect" | "rewrite";
+
 export interface AdminShortLink {
   id: string;
   code: string;
   targetUrl: string;
   title: string | null;
+  mode: ShortLinkMode;
   isActive: boolean;
   expiresAt: string | null;
   maxClicks: number | null;

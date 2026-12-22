@@ -264,6 +264,7 @@ model ShortLink {
   code          String           @unique
   targetUrl     String           @db.Text @map("target_url")
   title         String?
+  mode          String           @default("redirect") // "redirect" | "rewrite"
   isActive      Boolean          @default(true) @map("is_active")
   expiresAt     DateTime?        @map("expires_at")
   maxClicks     Int?             @map("max_clicks")
