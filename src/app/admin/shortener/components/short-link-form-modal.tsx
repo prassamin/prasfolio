@@ -1,11 +1,44 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Modal, Switch, toast } from "@heroui/react";
-import { LuShuffle, LuX } from "react-icons/lu";
+import { Modal, Switch, cn, toast } from "@heroui/react";
+import { LuLink, LuRefreshCcw, LuShuffle, LuX } from "react-icons/lu";
+import { CREATOR_LINK } from "@/config";
 import { Tooltip } from "@/components/ui/tooltip";
 import { saveShortLinkAction } from "../actions";
-import type { AdminShortLink } from "../types";
+import type { AdminShortLink, ShortLinkMode } from "../types";
+
+const MODE_OPTIONS: Array<{
+  value: ShortLinkMode;
+  label: string;
+  hint: string;
+}> = [
+  {
+    value: "redirect",
+    label: "Redirect",
+    hint: "301/302 jump to the destination URL.",
+  },
+  {
+    value: "rewrite",
+    label: "Rewrite",
+    hint: "Serve your own page under /go/… without showing the path.",
+  },
+];
+
+/** Internal = root-relative path, the current origin, or the canonical site origin. */
+function isInternalClientUrl(raw: string): boolean {
+  const value = raw.trim();
+  if (!value) return false;
+  if (value.startsWith("/") && !value.startsWith("//")) return true;
+  try {
+    const origin = new URL(value).origin;
+    return (
+      origin === window.location.origin || origin === new URL(CREATOR_LINK).origin
+    );
+  } catch {
+    return false;
+  }
+}
 
 interface ShortLinkFormModalProps {
   isOpen: boolean;
@@ -32,6 +65,7 @@ export const ShortLinkFormModal: React.FC<ShortLinkFormModalProps> = ({
   const [targetUrl, setTargetUrl] = useState("");
   const [code, setCode] = useState("");
   const [title, setTitle] = useState("");
+  const [mode, setMode] = useState<ShortLinkMode>("redirect");
   const [isActive, setIsActive] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -41,14 +75,25 @@ export const ShortLinkFormModal: React.FC<ShortLinkFormModalProps> = ({
       setTargetUrl(editingLink.targetUrl);
       setCode(editingLink.code);
       setTitle(editingLink.title ?? "");
+      setMode(editingLink.mode);
       setIsActive(editingLink.isActive);
     } else {
       setTargetUrl("");
       setCode("");
       setTitle("");
+      setMode("redirect");
       setIsActive(true);
     }
   }, [isOpen, editingLink]);
+
+  const targetIsInternal = isInternalClientUrl(targetUrl);
+
+  // Rewrite is only valid for internal URLs — downgrade when external.
+  useEffect(() => {
+    if (!targetIsInternal && mode === "rewrite") {
+      setMode("redirect");
+    }
+  }, [targetIsInternal, mode]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -61,6 +106,7 @@ export const ShortLinkFormModal: React.FC<ShortLinkFormModalProps> = ({
         code: code.trim() || undefined,
         targetUrl,
         title: title.trim() || null,
+        mode,
         isActive,
       });
       toast.success(
@@ -189,6 +235,55 @@ export const ShortLinkFormModal: React.FC<ShortLinkFormModalProps> = ({
                   disabled={saving}
                   className="h-10 w-full rounded-xl border border-white/8 bg-black/30 px-3.5 text-xs sm:text-sm text-white placeholder:text-neutral-500 outline-none focus:border-white/25"
                 />
+              </div>
+
+              <div className="space-y-2">
+                <span className="block text-xs font-medium text-neutral-300">
+                  Behavior
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  {MODE_OPTIONS.map((option) => {
+                    const selected = mode === option.value;
+                    const disabled =
+                      option.value === "rewrite" && !targetIsInternal;
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        disabled={saving || disabled}
+                        onClick={() => setMode(option.value)}
+                        className={cn(
+                          "rounded-xl border px-3 py-2.5 text-left transition-all flex gap-2.5 items-start",
+                          selected
+                            ? "border-white/25 bg-white/10"
+                            : "border-white/8 bg-black/20 hover:border-white/15",
+                          disabled && "opacity-40 cursor-not-allowed",
+                        )}
+                      >
+                        {option.value === "redirect" ? (
+                          <LuLink className="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
+                        ) : (
+                          <LuRefreshCcw className="w-4 h-4 text-sky-300 mt-0.5 shrink-0" />
+                        )}
+                        <span className="min-w-0">
+                          <span
+                            className={cn(
+                              "block text-xs font-semibold",
+                              selected ? "text-white" : "text-neutral-300",
+                            )}
+                          >
+                            {option.label}
+                          </span>
+                          <span className="block text-[10.5px] leading-snug text-neutral-500 mt-0.5">
+                            {option.value === "rewrite" && !targetIsInternal
+                              ? "Only for your own site URLs."
+                              : option.hint}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="rounded-xl border border-white/8 bg-white/4 px-3.5 py-2.5">

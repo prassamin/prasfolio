@@ -11,6 +11,7 @@ import {
   LuMousePointerClick,
   LuPencil,
   LuPlus,
+  LuRefreshCcw,
   LuRefreshCw,
   LuScissors,
   LuSearch,
@@ -292,6 +293,13 @@ export const ShortenerView: React.FC<ShortenerViewProps> = ({
                       {link.title && (
                         <span className="text-xs font-medium text-neutral-300">
                           · {link.title}
+                        </span>
+                      )}
+
+                      {link.mode === "rewrite" && (
+                        <span className="inline-flex items-center gap-1 rounded-md border border-sky-400/20 bg-sky-400/10 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-sky-300">
+                          <LuRefreshCcw className="w-2.5 h-2.5" />
+                          rewrite
                         </span>
                       )}
                     </div>

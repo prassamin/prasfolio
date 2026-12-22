@@ -4,7 +4,7 @@ import { metatag } from "@/lib/metatag";
 import { AdminBody } from "@/app/admin/components/admin-body";
 import { extractGoCode } from "@/app/admin/social-links/queries";
 import { ShortenerView } from "./view";
-import type { AdminShortLink } from "./types";
+import type { AdminShortLink, ShortLinkMode } from "./types";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +33,7 @@ const getAdminShortLinks = cache(async (): Promise<AdminShortLink[]> => {
       code: row.code,
       targetUrl: row.targetUrl,
       title: row.title,
+      mode: (row.mode ?? "redirect") as ShortLinkMode,
       isActive: row.isActive,
       expiresAt: row.expiresAt ? row.expiresAt.toISOString() : null,
       maxClicks: row.maxClicks,
